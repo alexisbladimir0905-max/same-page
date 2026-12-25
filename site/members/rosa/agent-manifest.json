@@ -1,0 +1,78 @@
+{
+  "brand": "Rosa's notebook",
+  "networks": [
+    {
+      "name": "rosa_notebook",
+      "front_man": "rosa_page",
+      "hocon": "./rosa_notebook.network.json",
+      "description": "Ask what Rosa wrote in the notebook for this savings circle. Invented example.",
+      "tags": [
+        "savings-circle",
+        "tanda",
+        "susu",
+        "rosca",
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What did Rosa write down for turn 3?",
+        "Did anything from Iván reach Rosa?",
+        "Has Marta paid?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "rosa_notebook",
+    "front_man": "rosa_page",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7a3b98"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "rosa_notebook",
+        "front_man": "rosa_page",
+        "aliases": [
+          "rosa_notebook",
+          "rosa_page"
+        ],
+        "url": "rosa_notebook"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_notebook"
+    ]
+  }
+}

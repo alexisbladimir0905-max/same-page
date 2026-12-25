@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "rosa_notebook",
+      "front_man": "rosa_page",
+      "aliases": [
+        "rosa_notebook",
+        "rosa_page"
+      ],
+      "url": "rosa_notebook"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

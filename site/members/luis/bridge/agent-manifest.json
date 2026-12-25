@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "luis_notebook"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

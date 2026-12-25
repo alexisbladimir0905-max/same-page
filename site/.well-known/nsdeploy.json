@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "same_page",
+      "front_man": "circle_host",
+      "aliases": [
+        "same_page",
+        "circle_host"
+      ],
+      "url": "same_page"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "same_page"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

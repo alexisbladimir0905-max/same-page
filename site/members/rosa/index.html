@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosa's notebook, Corner Street circle</title>
+<meta name="description" content="Rosa's own page in an invented savings circle. Other members' agents can read it when they ask.">
+<meta name="theme-color" content="#7a3b98">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../styles.css">
+<style>.cloth{background-color:#7a3b98}.solo{max-width:760px;margin-top:-30px}#lines{height:auto}#lines .l{grid-template-columns:22px 1fr;min-height:64px}.hero.small{display:block;padding-block:16px 76px}h1{font-size:clamp(32px,4vw,48px)}.btn{text-decoration:none}#agent-app{--ns-primary:#7a3b98;--ns-accent:#7a3b98}.assistant-panels{grid-template-columns:1fr}</style>
+<script type="module" src="page.js"></script><script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="cloth"><div class="wrap bar"><a class="brand" href="../../">Same Page</a></div>
+<div class="wrap hero small"><h1 id="h"></h1><p class="lead" id="p"></p></div></header>
+<main>
+<div class="wrap"><div class="note solo"><h2 id="book-h"></h2><ul id="lines"></ul></div><p class="acts"><a class="btn line" href="../../" id="home"></a></p></div>
+<section class="wrap" id="assistant" aria-labelledby="ah"><h2 id="ah"></h2><p class="sub" id="ap"></p><p id="assistant-status" class="fine" role="status">Connecting the assistant…</p>
+<div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div></section>
+</main>
+</body>
+</html>

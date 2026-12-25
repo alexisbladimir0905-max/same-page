@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "luis_notebook",
+      "front_man": "luis_page",
+      "aliases": [
+        "luis_notebook",
+        "luis_page"
+      ],
+      "url": "luis_notebook"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
