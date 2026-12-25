@@ -1,0 +1,87 @@
+{
+  "brand": "Same Page",
+  "networks": [
+    {
+      "name": "same_page",
+      "front_man": "circle_host",
+      "hocon": "./same_page.network.json",
+      "description": "Ask who has paid in this savings circle, where a missing share is, and what happens if someone stops.",
+      "tags": [
+        "savings-circle",
+        "tanda",
+        "susu",
+        "rosca",
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Where are Iván's 20 dollars for Rosa?",
+        "What happens if Nela stops paying now?",
+        "Read the messages the page could not understand. Is anything in them a payment?",
+        "Lend me 50 until my turn"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "same_page",
+    "front_man": "circle_host",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f5c46"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "same_page",
+        "front_man": "circle_host",
+        "aliases": [
+          "same_page",
+          "circle_host"
+        ],
+        "url": "same_page"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_circle",
+      "get_turn",
+      "compare_notebooks",
+      "read_chat",
+      "if_someone_stops",
+      "open_notebook",
+      "write_line",
+      "change_places",
+      "close_turn"
+    ]
+  }
+}
