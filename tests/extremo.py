@@ -5,7 +5,7 @@ url=sys.argv[1]; fuera=[]
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={'width':1440,'height':1000}); err=[]
     pg.on('pageerror',lambda e:err.append(str(e)[:300])); pg.on('console',lambda m:err.append(m.text[:300]) if m.type in('error',) else None)
-    pg.on('request',lambda r:fuera.append(r.url) if '127.0.0.1' not in r.url and not r.url.startswith(('data:','blob:')) else None)
+    pg.on('request',lambda r:fuera.append(r.url) if not r.url.startswith((url.split('#')[0],'data:','blob:')) else None)
     pg.goto(url); pg.wait_for_selector('#guide-go:enabled',timeout=40000); pg.click('#guide-go'); pg.wait_for_selector('.ask-one',timeout=15000)
     def pide(i,dialogos,espera):
         n=pg.locator('#ns-msgs .ns-msg.bot').count(); pg.locator('.ask-one').nth(i).click(); t=time.time(); vistos=[]
