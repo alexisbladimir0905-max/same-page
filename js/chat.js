@@ -28,7 +28,7 @@ export class Chat {
       } else if (line.trim() && raw.length && raw[raw.length - 1]) raw[raw.length - 1].text += `\n${line.trim()}`;
     }
     const rows = raw.filter(Boolean);
-    if (!rows.length) return { ok: false, reason: "I found no messages. In WhatsApp, open the group, then More, Export chat, Without media." };
+    if (!rows.length) return { ok: false, reason: "I found no messages. In your chat app, open the group and export the chat as text, without media." };
     if (rows.length > Chat.MAX_MESSAGES) return { ok: false, reason: `That is ${rows.length} messages. Paste only the weeks of this circle, up to ${Chat.MAX_MESSAGES}.` };
     const { order, sure } = Chat.dateOrder(rows.map((r) => r.d), circle);
     const messages = [];

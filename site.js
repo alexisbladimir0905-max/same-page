@@ -24,7 +24,6 @@ export class AssistantMount {
    * leave this empty.
    */
   static DIALOGS = {
-    open_notebook: { title: "Open this notebook?", sentence: "This page will read the notebook this person keeps on their own page. Nothing from yours is sent.", confirm: "Open it", decline: "Leave it closed" },
     write_line: { title: "Write this line?", sentence: "The assistant proposes this line for the notebook. Check the words it rests on.", confirm: "Write it", decline: "Don't write it" },
     change_places: { title: "Swap these two turns?", sentence: "Both people should have agreed. The dates below change for them.", confirm: "Swap the turns", decline: "Keep the order" },
     close_turn: { title: "Close this turn?", sentence: "Every share was written down as received. After this, its lines cannot change.", confirm: "Close the turn", decline: "Leave it open" },
@@ -221,6 +220,9 @@ export class AssistantMount {
     const decision = await answer;
     // Answering the card removes its buttons, so focus may fall to the page body.
     AssistantMount.keepFocusInChat();
+    // A yes covers that member's address, so the page also reads the notebook published
+    // there. The comparison rests on those lines, never on what the partner's model says.
+    if (info.kind === "network" && (decision === "allow" || decision === "always")) await App.page.visited(info.peerOrigin, decision === "always");
     return decision;
   }
 
@@ -285,7 +287,6 @@ export class AssistantMount {
    */
   static reviewDetails(action, args) {
     const page = App.page, s = page.state;
-    if (action === "open_notebook") return { "Whose": args.person };
     if (action === "close_turn") {
       const c = s.checkClose(args.turn);
       return c.ok ? { "Turn": `${c.turn}, ${c.receiver}`, "Pot": page.money(c.pot) } : { refusal: c.reason };

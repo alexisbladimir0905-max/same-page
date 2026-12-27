@@ -25,7 +25,7 @@ section.wrap{padding-block:56px}
 .btn{font:650 17px Figtree,sans-serif;border-radius:var(--r);min-height:50px;padding:0 22px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;border:2px solid transparent;transition:transform .12s,background .15s}.btn:active{transform:translateY(2px)}
 .btn.main{background:var(--mango);color:#221600}.btn.main:hover{background:#ffc94f}
 .btn.line{background:transparent;color:inherit;border-color:currentColor}.btn.line:hover{background:rgba(16,41,31,.08)}.cloth .btn.line:hover{background:rgba(255,255,255,.14)}
-.tag{margin-top:18px;font-size:15px;color:#d3e8de}
+.tag{margin-top:18px;font-size:15px;color:#f0f8f4}
 .table svg{width:100%;height:auto;display:block;overflow:visible}
 .table text{font-family:Figtree,sans-serif}
 .seat{cursor:default}.path{transition:stroke .3s}
@@ -41,21 +41,22 @@ section.wrap{padding-block:56px}
 .desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
 #chat{list-style:none;margin:20px 0 0;padding:4px 14px 4px 0;height:600px;overflow:auto;display:grid;gap:8px;align-content:start}
 #chat li{background:var(--soft);border-radius:4px 14px 14px 14px;padding:10px 14px;max-width:94%}
-#chat li.now{box-shadow:inset 4px 0 0 var(--mango)}#chat li.mine{justify-self:end;border-radius:14px 4px 14px 14px;background:#dff1e6}
+#chat li.now{background:#fff4d6}#chat li.mine{justify-self:end;border-radius:14px 4px 14px 14px;background:#dff1e6}
 #chat .who{font-weight:650;font-size:15px;display:flex;justify-content:space-between;gap:16px}#chat time{font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
-#chat .say{white-space:pre-wrap;overflow-wrap:anywhere}#chat mark{background:#ffe19a;color:inherit;border-radius:3px;padding:1px 2px;margin:-1px -2px}
+#chat .say{white-space:pre-wrap;overflow-wrap:anywhere}#chat mark{background:#ffd873;color:inherit;border-radius:3px;padding:1px 2px;margin:-1px -2px}
 #chat .why{font-size:14.5px;color:var(--muted);margin-top:4px}#chat .why.order{color:#a1174a;font-weight:600}
 .note{background:var(--paper);border:1px solid var(--line);border-radius:6px 18px 18px 6px;padding:26px 28px 12px 62px;position:relative;box-shadow:0 1px 0 #dbe7e1,0 14px 30px -18px rgba(16,41,31,.35)}
 .note:before{content:"";position:absolute;inset:0 auto 0 0;width:42px;border-right:2px solid #f2a7bf;background:radial-gradient(circle at 21px 20px,#dfe9e4 6px,transparent 6.5px) 0 0/42px 40px}
 #lines{list-style:none;margin:16px 0 0;padding:0;height:592px;overflow:auto}
 #lines .t{font:680 16px Brico;color:var(--green);padding:14px 0 4px;border-bottom:1px solid var(--rule)}
 #lines .l{display:grid;grid-template-columns:22px 1fr 44px;gap:10px;align-items:center;border-bottom:1px solid var(--rule);min-height:52px;padding:4px 0}
-#lines .q{font:400 18px/1.2 Gochi,cursive;color:var(--sky);display:block;overflow-wrap:anywhere}
+#lines .q{font:400 18px/1.35 Gochi,cursive;color:var(--sky);display:block;overflow-wrap:anywhere}
 .x{width:44px;height:44px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;border-radius:8px}.x:hover{background:var(--soft);color:var(--pink)}
 .undo{padding:10px 0}.undo button,.lk{background:none;border:0;padding:0;font:inherit;font-weight:650;text-decoration:underline;color:var(--green);cursor:pointer;min-height:44px}
 .dot{width:20px;height:20px;border-radius:50%;display:inline-block;flex:none;vertical-align:-4px;border:2.5px solid var(--line);background:#fff}
 .dot.got{background:var(--green);border-color:var(--green)}.dot.carry{background:var(--sky);border-color:var(--sky);border-radius:5px}.dot.said{border-color:var(--pink);background:linear-gradient(90deg,var(--pink) 50%,#fff 50%)}.dot.receiver{background:var(--mango);border-color:var(--mango);border-radius:3px;rotate:45deg;scale:.8}
 /* Compare */
+.books .lk{display:inline-flex;align-items:center}
 .books{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:22px}
 .scroll{overflow-x:auto;margin-top:22px}
 #grid{border-collapse:collapse;width:100%;min-width:720px}#grid th{font-weight:650;text-align:center;padding:10px 6px}#grid thead th:first-child{text-align:left;padding-left:8px}#grid thead th{border-bottom:2px solid var(--ink)}
@@ -79,10 +80,15 @@ dialog.ask{border:0;border-radius:16px;padding:28px;width:min(460px,90vw);color:
 /* The runtime's chat */
 #agent-app{--ns-font:Figtree,system-ui,sans-serif;--ns-bg:#fff;--ns-fg:#10291f;--ns-primary:#0f5c46;--ns-accent:#0b4635;--ns-border:#c9d9d1;--ns-panelbg:#fff;--ns-msgbg:#eef5f1;--ns-muted:#4d6459;margin-top:18px}
 .assistant-panels{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;margin-top:16px}
-#agent-app.ns-composed-app [data-ns-slot="chat"]{height:620px}#agent-app .ns-chat{background:var(--ns-bg)}
+#agent-app.ns-composed-app [data-ns-slot="chat"]{height:540px}#agent-app .ns-chat{background:var(--ns-bg)}
 #agent-app input[type="checkbox"],#agent-app input[type="radio"]{width:auto;min-height:0}#agent-app .ns-header{flex-wrap:wrap}
 #agent-app label span{display:inline;margin:0;font-weight:inherit;font-size:inherit}#agent-app .ns-settings-body label{margin:4px 0;font-weight:400}#agent-app .ns-w-label{font-family:inherit}#agent-app .ns-widget label{margin:0}#agent-app .ns-w-radio label,#agent-app .ns-w-multi label,#agent-app .ns-w-toggle{font-weight:400}#agent-app .ns-w-choice{color:var(--ns-fg)}
 #agent-app .ns-devtoggle:not(.on):hover,#agent-app .ns-modal-close:hover{background:transparent}#agent-app .ns-consent{background:#fff6dc}#agent-app .ns-msgs:has(.ns-consent-actions)>.ns-turn-status{display:none}#agent-app .ns-msg{overflow-wrap:break-word}#agent-app .ns-consent-actions{flex-wrap:wrap}#agent-app .ns-consent-actions button{white-space:nowrap}
+/* The runtime ships 10 to 12px text; nobody should need glasses to paste a key */
+#agent-app :is(.ns-chat summary,.ns-chat summary~p,.ns-private-note,.ns-settings,.ns-settings-body select,.ns-in-use,.ns-breadcrumb,.ns-devtoggle,.ns-llmbadge,.ns-action-list,.ns-toolbar input,.ns-toolbar button,.ns-consent-sub,.ns-consent-req,.ns-w-fdesc,.ns-w-csub,.ns-w-cmeta,.ns-linker-sub){font-size:14px}
+#agent-app .ns-settings-body :is(p,label,label span,strong,summary,a,button,input,option,.ns-or){font-size:14px}#agent-app :is(.ns-hint,.ns-key-providers small,.ns-anode .ns-arole,.ns-anode .ns-aaddr,.ns-pill){font-size:13px;line-height:1.45}
+#agent-app .ns-settings-body :is(button,select,input:not([type=checkbox],[type=radio])),#agent-app .ns-key-providers a{min-height:44px}#agent-app .ns-agents h3,#agent-app .ns-log h3{font-size:14px;text-transform:none;letter-spacing:0;color:var(--ink)}
+#agent-app .ns-agents{border:0;background:var(--soft);border-radius:var(--r)}#agent-app .ns-anode{border:0;background:none;box-shadow:none;padding-inline:0}#agent-app .ns-anode+.ns-anode{border-top:1px solid var(--line);border-radius:0}
 .assistant-review{max-width:600px;width:88%;max-height:85vh;overflow:auto;border:0;border-radius:16px;padding:28px}.assistant-review dl{display:grid;grid-template-columns:fit-content(40%) 1fr;gap:4px 16px}.assistant-review dt{font-weight:650}.assistant-review dd{margin:0;overflow-wrap:anywhere}.assistant-review pre{white-space:pre-wrap;overflow-wrap:anywhere}.assistant-review button{font:650 16px Figtree;min-height:48px;padding:0 18px;border-radius:10px;border:2px solid var(--green);background:var(--green);color:#fff;margin:8px 8px 0 0;cursor:pointer}.assistant-review .assistant-decline{background:#fff;color:var(--ink)}
 @media(max-width:920px){.hero,.desk,.two,.end{grid-template-columns:minmax(0,1fr)}.hero{gap:20px}.table{max-width:620px;margin-inline:auto;width:100%}.verdict{grid-template-columns:1fr}.assistant-panels{grid-template-columns:1fr}.start{grid-template-columns:1fr 1fr}#chat,#lines{height:460px}.desk,.two,.end{gap:36px}}
 @media(max-width:560px){.wrap{width:calc(100% - 32px)}body{font-size:16.5px}section.wrap,.band .wrap{padding-block:40px}.hero .btn{width:100%;justify-content:center}.stepper{justify-content:space-between}.note{padding:22px 14px 8px 50px}.note:before{width:36px;background-position:-4px 0}.paste{grid-template-columns:1fr}.start{gap:14px}.start>label:not(.check){grid-column:span 2}.start>label:nth-of-type(2),.start>label:nth-of-type(3){grid-column:span 1}.row{grid-template-columns:1fr}.lead{font-size:17.5px}}
