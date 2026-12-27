@@ -7,7 +7,7 @@ In a savings circle (tanda, cadena, junta, susu, arisan, chama) everybody puts i
 ## How it works
 
 - `site/js/ledger.js`: the money rules. Code decides every state and every sum.
-- `site/js/chat.js`: reads WhatsApp exports from Android and iPhone, in English or Spanish, and works out whether dates are day/month or month/day.
+- `site/js/chat.js`: reads exported group chats from Android and iPhone, in English or Spanish, and works out whether dates are day/month or month/day.
 - `site/js/state.js`: the notebook. The page's buttons and the agents' actions call the same methods.
 - `site/same_page.hocon`: two agents. `circle_host` answers and compares. `chat_reader` reads messages and proposes lines. It builds to `same_page.network.json`.
 - Rosa's and Luis's notebooks: two more agentic sites at their own addresses, https://rosa-notebook.github.io and https://luis-notebook.github.io, each with its own manifest, network and action bridge. Invented data. `site/js/members.js` holds the addresses.
