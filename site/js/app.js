@@ -4,6 +4,7 @@ import { State } from "./state.js";
 import { Sample } from "./sample.js";
 import { Table } from "./table.js";
 import { WORDS } from "./words.js";
+import { MEMBERS } from "./members.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k !== null && k !== undefined)); return n; };
@@ -11,13 +12,14 @@ const dot = (state) => { const d = el("i", { className: `dot ${state}` }); d.set
 
 export class App {
   static page = null;
-  static PARTNERS = ["Rosa", "Luis"];
+  static PARTNERS = Object.keys(MEMBERS);
 
   constructor() {
     let store = null, saved = null;
     try { store = window.localStorage; saved = store.getItem("same-page-lang"); } catch { /* private mode */ }
     const ask = new URLSearchParams(location.search).get("lang");
     this.langStore = store;
+    this.always = new Set();
     this.state = new State({ lang: (ask || saved || "en") === "es" ? "es" : "en", store });
     this.turn = this.state.sample ? 3 : this.state.currentTurn;
     this.state.addEventListener("change", () => this.render());
@@ -74,6 +76,20 @@ export class App {
 
   go(turn) { this.turn = Math.min(Math.max(1, turn), this.state.circle.members.length); this.render(); this.follow(); return this.state.turnView(this.turn); }
 
+  /** The visitor said yes on the card that names this member's address, so read the notebook published there. */
+  async visited(host, always = false) {
+    const who = App.PARTNERS.find((p) => new URL(MEMBERS[p].page).host === host);
+    if (!who || !this.state.sample) return;
+    if (always) this.always.add(who);
+    await this.openNotebook(who);
+  }
+
+  /** "Always allow" shows no second card, so read again what the visitor closed since. */
+  async compareAllowed() {
+    for (const p of this.always) await this.openNotebook(p);
+    return this.compare();
+  }
+
   /** Compare the open notebooks and put the first gap on the table. */
   compare() {
     const cmp = this.state.compare(), gap = [...cmp.found, ...cmp.open].filter((x) => x.turn < this.state.currentTurn).sort((a, b) => a.turn - b.turn)[0];
@@ -88,7 +104,7 @@ export class App {
       d.setAttribute("aria-labelledby", "ask-h");
       const yes = el("button", { className: "btn main", textContent: this.t("consentY"), onclick: () => d.close("yes") });
       const no = el("button", { className: "btn line", textContent: this.t("consentN"), onclick: () => d.close("no") });
-      d.append(el("h2", { id: "ask-h", textContent: this.t("consentT", { name }) }), el("p", { textContent: this.t("consentS", { name }) }), el("div", { className: "acts" }, yes, no));
+      d.append(el("h2", { id: "ask-h", textContent: this.t("consentT", { name }) }), el("p", { textContent: this.t("consentS", { name, host: new URL(MEMBERS[name].page).host }) }), el("div", { className: "acts" }, yes, no));
       d.addEventListener("close", () => { d.remove(); done(d.returnValue === "yes"); });
       document.body.append(d); d.showModal();
     });
@@ -100,12 +116,15 @@ export class App {
     if (!who) return { ok: false, reason: `${name} is not in this circle.` };
     if (this.state.others.some((b) => b.owner === who)) return { ok: true, already: true, owner: who, comparison: this.state.compare() };
     if (!this.state.sample || !App.PARTNERS.includes(who)) return { ok: false, reason: `${who} has not shared a notebook. Ask ${who} for its link and paste it under "Share a notebook".` };
-    const base = new URL(`../members/${who.toLowerCase()}/`, import.meta.url);
+    const base = MEMBERS[who].page;
     let res;
     try { res = await fetch(new URL(`notebook.${this.state.lang}.txt`, base), { credentials: "omit" }); } catch { res = null; }
     if (!res?.ok) return { ok: false, reason: `${who}'s page did not answer.` };
     const r = Notebook.unpack((await res.text()).trim());
-    return r.ok ? this.state.addBook(r.book) : r;
+    if (!r.ok) return r;
+    // A page speaks only for the person who keeps it.
+    if (r.book.owner !== who) return { ok: false, reason: `${who}'s page gave a notebook in somebody else's name, so it was left out.` };
+    return this.state.addBook(r.book);
   }
 
   async toggleSample() {
@@ -223,7 +242,7 @@ export class App {
     const names = s.allBooks().map((b) => b.owner), items = [el("span", { textContent: names.length === 1 ? this.t("cmpOnly", { name: names[0] }) : this.t("cmpBooks", { names: this.names(names) }) })];
     if (s.sample) for (const p of App.PARTNERS) {
       if (!names.includes(p)) items.push(el("button", { className: "btn line", type: "button", textContent: this.t("open1", { name: p }), onclick: async () => { if (await this.consent(p)) await this.openNotebook(p); } }));
-      items.push(el("a", { className: "lk", href: `members/${p.toLowerCase()}/${s.lang === "es" ? "?lang=es" : ""}`, textContent: this.t("visit", { name: p }) }));
+      items.push(el("a", { className: "lk", href: `${MEMBERS[p].page}${s.lang === "es" ? "?lang=es" : ""}`, textContent: this.t("visit", { name: p }) }));
     }
     $("#books").replaceChildren(...items);
   }
@@ -258,7 +277,7 @@ export class App {
       example: s.sample, language: s.lang, version: s.version, today: s.today, notebook_owner: s.owner,
       circle: { ...c, pot: Ledger.pot(c), turns: c.members.map((m, i) => ({ turn: i + 1, receives: m, due: Ledger.dueDate(c, i + 1), closed: s.closed.includes(i + 1) })) },
       current_turn: s.currentTurn, turn_on_screen: this.turn, open_notebooks: s.allBooks().map((b) => b.owner),
-      notebooks_that_can_be_opened: s.sample ? App.PARTNERS.filter((p) => !s.others.some((b) => b.owner === p)) : [],
+      members_with_their_own_page: s.sample ? App.PARTNERS.map((p) => ({ name: p, page: MEMBERS[p].page, notebook_open: s.others.some((b) => b.owner === p) })) : [],
       states: { got: "the receiver wrote it down", carry: "a third person has it", said: "only the payer says so", none: "nothing written" },
     };
   }
