@@ -283,4 +283,4 @@ export class App {
   }
 }
 
-if (typeof document !== "undefined") App.page = new App();
+if (typeof document !== "undefined") { App.page = new App(); document.documentElement.classList.add("ready"); }
